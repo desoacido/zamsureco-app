@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZAMSURECO II Member App</title>
+  <style>
+    :root { --navy: #0B1555; --yellow: #F7E21A; --bg: #F5F6FA; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--navy); }
+    header { background: var(--navy); color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; }
+    header b { font-size: 16px; }
+    nav a { color: #fff; text-decoration: none; margin-left: 18px; font-size: 14px; opacity: .85; }
+    nav a:hover { opacity: 1; color: var(--yellow); }
+    section { max-width: 960px; margin: 0 auto; padding: 56px 24px; }
+    .hero { text-align: center; }
+    .hero h1 { font-size: 32px; margin: 0 0 12px; }
+    .hero p { color: #4A5372; font-size: 16px; max-width: 620px; margin: 0 auto; }
+    .btn { display: inline-block; background: var(--navy); color: #fff; padding: 14px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 24px; }
+    .btn:hover { background: #1A2B9E; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+    .card { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.06); border-top: 3px solid var(--yellow); }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; color: #4A5372; font-size: 14px; line-height: 1.5; }
+    h2 { font-size: 22px; margin: 0 0 6px; }
+    .sub { color: #4A5372; margin: 0; }
+    ol { line-height: 1.8; padding-left: 20px; }
+    footer { text-align: center; color: #4A5372; font-size: 12px; padding: 24px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <b>ZAMSURECO II</b>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#download">Download</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <h1>ZAMSURECO II Member App</h1>
+  <p>Apply for a new connection, track your requests, check your bills, and report power interruptions, all from your phone.</p>
+  <a class="btn" href="https://github.com/desoacido/zamsureco_app/releases/latest/download/app-release.apk">Download APK (Android)</a>
+</section>
+
+<section id="features">
+  <h2>Features</h2>
+  <p class="sub">What members can do in the app.</p>
+  <div class="grid">
+    <div class="card"><h3>New Connection</h3><p>Submit a service application and track its status.</p></div>
+    <div class="card"><h3>Reconnection</h3><p>Request reconnection after a disconnection.</p></div>
+    <div class="card"><h3>Transfer of Service</h3><p>Transfer your service to another location or name.</p></div>
+    <div class="card"><h3>Coverage Map</h3><p>See poles and lines, and check advisories for affected areas.</p></div>
+    <div class="card"><h3>Incident Reports</h3><p>Report an outage or hazard with your location and a photo.</p></div>
+    <div class="card"><h3>Bills</h3><p>View your statements and billing details.</p></div>
+    <div class="card"><h3>Announcements</h3><p>Get advisories and updates from the cooperative.</p></div>
+    <div class="card"><h3>Profile</h3><p>Manage your account, contact number, and profile photo.</p></div>
+  </div>
+</section>
+
+<section id="download">
+  <h2>Install the App</h2>
+  <p class="sub">Android only. Follow these steps:</p>
+  <ol>
+    <li>Tap the <b>Download APK</b> button above.</li>
+    <li>If a warning appears, choose <b>Allow from this source</b> or <b>Install anyway</b>.</li>
+    <li>Open the downloaded file and tap <b>Install</b>.</li>
+  </ol>
+</section>
+
+<footer>Zamboanga del Sur II Electric Cooperative, Inc. · Thesis project prototype</footer>
+
+</body>
+</html>
