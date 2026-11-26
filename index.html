@@ -1,76 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZAMSURECO II Member App</title>
-  <style>
-    :root { --navy: #0B1555; --yellow: #F7E21A; --bg: #F5F6FA; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--navy); }
-    header { background: var(--navy); color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; }
-    header b { font-size: 16px; }
-    nav a { color: #fff; text-decoration: none; margin-left: 18px; font-size: 14px; opacity: .85; }
-    nav a:hover { opacity: 1; color: var(--yellow); }
-    section { max-width: 960px; margin: 0 auto; padding: 56px 24px; }
-    .hero { text-align: center; }
-    .hero h1 { font-size: 32px; margin: 0 0 12px; }
-    .hero p { color: #4A5372; font-size: 16px; max-width: 620px; margin: 0 auto; }
-    .btn { display: inline-block; background: var(--navy); color: #fff; padding: 14px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 24px; }
-    .btn:hover { background: #1A2B9E; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
-    .card { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.06); border-top: 3px solid var(--yellow); }
-    .card h3 { margin: 0 0 8px; font-size: 16px; }
-    .card p { margin: 0; color: #4A5372; font-size: 14px; line-height: 1.5; }
-    h2 { font-size: 22px; margin: 0 0 6px; }
-    .sub { color: #4A5372; margin: 0; }
-    ol { line-height: 1.8; padding-left: 20px; }
-    footer { text-align: center; color: #4A5372; font-size: 12px; padding: 24px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAMSURECO II — Member App</title>
+<meta name="description" content="Download the ZAMSURECO II Member App. Apply for a new connection, track requests, check bills, and report power interruptions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#081D45;
+    --navy-800:#0D2E63;
+    --navy-700:#153a7a;
+    --amber:#F2A93B;
+    --amber-deep:#C97C1B;
+    --bg:#F4F6FA;
+    --card:#FFFFFF;
+    --border:#E2E6ED;
+    --text:#16233F;
+    --muted:#5B6578;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0B1830; --card:#12233F; --border:#1F3358; --text:#E8EEF8; --muted:#A9B6CC;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0B1830; --card:#12233F; --border:#1F3358; --text:#E8EEF8; --muted:#A9B6CC;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text);
+    line-height:1.55; min-height:100vh;
+  }
+
+  /* ===== NAV ===== */
+  header{
+    background:var(--navy-900); color:#fff; position:sticky; top:0; z-index:10;
+    border-bottom:3px solid var(--amber);
+  }
+  .nav{
+    max-width:1100px; margin:0 auto; padding:14px 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; letter-spacing:.3px;}
+  .nav-links{display:flex; gap:18px;}
+  .nav-links a{color:#D6DEEE; text-decoration:none; font-size:14px; font-weight:500;}
+  .nav-links a:hover{color:var(--amber);}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:radial-gradient(circle at 20% 20%, #0f3a86 0%, var(--navy-900) 60%, #050f28 100%);
+    color:#fff; text-align:center; padding:72px 20px 84px;
+  }
+  .eyebrow{
+    display:inline-block; font-size:11px; letter-spacing:1.6px; text-transform:uppercase;
+    color:var(--amber); font-weight:700; margin-bottom:14px;
+  }
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif; font-size:clamp(28px,5vw,44px); font-weight:700;
+    line-height:1.15; margin-bottom:14px;
+  }
+  .hero p{
+    max-width:560px; margin:0 auto; color:#C9D4EA; font-size:16px;
+  }
+  .btn-row{display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:30px;}
+  .btn-download{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--amber); color:var(--navy-900); text-decoration:none;
+    font-weight:700; font-size:16px; padding:15px 30px; border-radius:10px;
+    box-shadow:0 10px 28px rgba(242,169,59,.35); transition:transform .1s ease, background .15s ease;
+  }
+  .btn-download:hover{background:#ffbb55;}
+  .btn-download:active{transform:scale(.98);}
+  .btn-download svg{width:20px; height:20px;}
+  .btn-note{font-size:12px; color:#AEBBD3;}
+
+  /* ===== FEATURES ===== */
+  main{max-width:1100px; margin:-40px auto 0; padding:0 16px 64px; position:relative;}
+  .section-head{margin:0 0 22px;}
+  .section-head h2{
+    font-family:'Space Grotesk',sans-serif; font-size:24px; color:var(--navy-800);
+    margin-bottom:4px;
+  }
+  .section-head p{color:var(--muted); font-size:15px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px;}
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:22px 22px 20px; border-top:3px solid var(--amber);
+    box-shadow:0 6px 18px rgba(8,29,69,.06);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(8,29,69,.12);}
+  .icon{
+    width:40px; height:40px; border-radius:10px; background:var(--navy-800);
+    display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+  }
+  .icon svg{width:20px; height:20px; stroke:var(--amber); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+  .card h3{font-family:'Space Grotesk',sans-serif; font-size:17px; color:var(--navy-800); margin-bottom:6px;}
+  .card p{font-size:14px; color:var(--muted);}
+  :root[data-theme="dark"] .card h3,
+  :root:not([data-theme="light"]) .card h3{color:#fff;}
+
+  /* ===== DOWNLOAD BAND ===== */
+  .band{
+    margin-top:44px; background:var(--navy-900); color:#fff; border-radius:16px;
+    padding:30px 26px; display:flex; flex-wrap:wrap; align-items:center;
+    justify-content:space-between; gap:18px;
+  }
+  .band h3{font-family:'Space Grotesk',sans-serif; font-size:21px; margin-bottom:4px;}
+  .band p{color:#C9D4EA; font-size:14px;}
+
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:0 16px 32px;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:640px){
+    .nav-links{gap:12px;}
+    .nav-links a{font-size:13px;}
+    .hero{padding:56px 16px 70px;}
+    main{margin-top:-30px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
 </head>
 <body>
 
-<header>
-  <b>ZAMSURECO II</b>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#features">Features</a>
-    <a href="#download">Download</a>
-  </nav>
-</header>
+  <header>
+    <nav class="nav">
+      <div class="brand">ZAMSURECO II</div>
+      <div class="nav-links">
+        <a href="#top">Home</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+      </div>
+    </nav>
+  </header>
 
-<section id="home" class="hero">
-  <h1>ZAMSURECO II Member App</h1>
-  <p>Apply for a new connection, track your requests, check your bills, and report power interruptions, all from your phone.</p>
-  <a class="btn" href="https://github.com/desoacido/zamsureco_app/releases/latest/download/app-release.apk">Download APK (Android)</a>
-</section>
+  <section class="hero" id="top">
+    <span class="eyebrow">Member App</span>
+    <h1>ZAMSURECO II Member App</h1>
+    <p>Apply for a new connection, track your requests, check your bills, and report power interruptions, all from your phone.</p>
+    <div class="btn-row" id="download">
+      <a class="btn-download" href="zamco2-member.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/>
+        </svg>
+        Download APK (Android)
+      </a>
+      <span class="btn-note">For Android phones. Allow installation from unknown sources when prompted.</span>
+    </div>
+  </section>
 
-<section id="features">
-  <h2>Features</h2>
-  <p class="sub">What members can do in the app.</p>
-  <div class="grid">
-    <div class="card"><h3>New Connection</h3><p>Submit a service application and track its status.</p></div>
-    <div class="card"><h3>Reconnection</h3><p>Request reconnection after a disconnection.</p></div>
-    <div class="card"><h3>Transfer of Service</h3><p>Transfer your service to another location or name.</p></div>
-    <div class="card"><h3>Coverage Map</h3><p>See poles and lines, and check advisories for affected areas.</p></div>
-    <div class="card"><h3>Incident Reports</h3><p>Report an outage or hazard with your location and a photo.</p></div>
-    <div class="card"><h3>Bills</h3><p>View your statements and billing details.</p></div>
-    <div class="card"><h3>Announcements</h3><p>Get advisories and updates from the cooperative.</p></div>
-    <div class="card"><h3>Profile</h3><p>Manage your account, contact number, and profile photo.</p></div>
-  </div>
-</section>
+  <main>
+    <div class="section-head" id="features">
+      <h2>Features</h2>
+      <p>What members can do in the app.</p>
+    </div>
 
-<section id="download">
-  <h2>Install the App</h2>
-  <p class="sub">Android only. Follow these steps:</p>
-  <ol>
-    <li>Tap the <b>Download APK</b> button above.</li>
-    <li>If a warning appears, choose <b>Allow from this source</b> or <b>Install anyway</b>.</li>
-    <li>Open the downloaded file and tap <b>Install</b>.</li>
-  </ol>
-</section>
+    <div class="grid">
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+        <h3>New Connection</h3>
+        <p>Submit a service application and track its status.</p>
+      </article>
 
-<footer>Zamboanga del Sur II Electric Cooperative, Inc. · Thesis project prototype</footer>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
+        <h3>Reconnection</h3>
+        <p>Request reconnection after a disconnection.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>
+        <h3>Transfer of Service</h3>
+        <p>Transfer your service to another location or name.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <h3>Coverage Map</h3>
+        <p>See poles and lines, and check advisories for affected areas.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg></div>
+        <h3>Incident Reports</h3>
+        <p>Report an outage or hazard with your location and a photo.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div>
+        <h3>Bills</h3>
+        <p>View your statements and billing details.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div>
+        <h3>Announcements</h3>
+        <p>Get advisories and updates from the cooperative.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+        <h3>Profile</h3>
+        <p>Manage your account, contact number, and profile photo.</p>
+      </article>
+    </div>
+
+    <div class="band">
+      <div>
+        <h3>Ready to get started?</h3>
+        <p>Download the app, create your account, and submit your first request.</p>
+      </div>
+      <a class="btn-download" href="zamco2-member.apk" download>Download APK</a>
+    </div>
+  </main>
+
+  <footer>&copy; ZAMSURECO II. All rights reserved.</footer>
 
 </body>
 </html>
